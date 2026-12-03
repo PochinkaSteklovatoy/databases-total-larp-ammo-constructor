@@ -1,0 +1,86 @@
+Атрибут;Описание;Тип данных;Ограничения
+Manufacturer - Производитель;;;
+manufacturer_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+name;название компании;VARCHAR(50);UNIQUE, NOT NULL
+link;ссылка на сайт;VARCHAR(500);
+Caliber - Калибр;;;
+caliber_id;идентификатор;SMALLINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+name;название калибра;VARCHAR(50);UNIQUE, NOT NULL
+Сartridge_case - Гильза;;;
+cartridge_case_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+case_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+case_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL
+case_model;модель;VARCHAR(50);NOT NULL
+case_length;длина;NUMERIC(5, 2);NOT NULL
+case_width;ширина (диаметр);NUMERIC(5, 2);NOT NULL
+case_material;материал гильзы;VARCHAR(50);NOT NULL
+case_primer_slot;тип капсюльного гнезда;VARCHAR(50);NOT NULL
+case_weight;масса;NUMERIC(6, 2);NOT NULL
+case_cost;цена;NUMERIC(7,2);
+Projectile - Снаряд;;;
+projectile_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+proj_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+proj_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL
+proj_container_id;контейнер;INT;FOREIGN KEY (Wad_n_cup)
+proj_model;модель;VARCHAR(50);NOT NULL
+proj_type;тип снаряда;VARCHAR(50);NOT NULL
+proj_weight;масса;NUMERIC(6, 2);NOT NULL
+proj_cost;цена;NUMERIC(7,2);
+Powder - Порох;;;
+powder_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+powd_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+powd_model;модель;VARCHAR(50);NOT NULL
+powd_density;насыпная плотность;NUMERIC(4, 3);NOT NULL
+powd_cost;цена;NUMERIC(7,2);
+Primer - Капсюль;;;
+primer_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+prim_manufacturer_id;производитель;INT;FOREIGN KEY (Manufacturer), NOT NULL
+prim_model;модель;VARCHAR(50);NOT NULL
+prim_type;тип капсюля;VARCHAR(50);NOT NULL
+prim_power;мощность;VARCHAR(20);NOT NULL
+prim_cost;цена;NUMERIC(7,2);
+Wad_n_cup - Пыж/Контейнер;;;
+wad_n_cup_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+wad_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+wad_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL
+wad_model;модель;VARCHAR(50);NOT NULL
+wad_type;тип (пыж/контейнер/пыж-контейнер);VARCHAR(20);NOT NULL
+wad_length;продольная толщина;NUMERIC(3);NOT NULL
+wad_cost;цена;NUMERIC(7,2);
+Ammo_build - Сборка патрона;;;
+build_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+build_author_id;пользователь-автор;INT;FOREIGN KEY(Users), NOT NULL
+build_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber)
+build_cartridge_case_id;модель гильзы;INT;FOREIGN KEY(Cartridge_case)
+build_projectile_id;модель снаряда;INT;FOREIGN KEY(Projectile)
+build_powder_id;модель пороха;INT;FOREIGN KEY(Powder)
+build_primer_id;модель капсюля;INT;FOREIGN KEY(Primer)
+build_wad_or_wadcup_id;модель пыжа (пыжа-контейнера);INT;FOREIGN KEY(Wad_n_cup)
+buld_cup_id;модель контейнера (Если в wad_or_wadcup не пыж-контейнер);INT;FOREIGN KEY(Wad_n_cup)
+build_mass;масса сборки;NUMERIC(4, 3);
+build_cost;суммарная стоимость сборки;NUMERIC(7,2);
+Users - Пользователь;;;
+user_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+user_nickname;имя пользователя;VARCHAR(100);UNIQUE, NOT NULL
+user_status;статус;VARCHAR(500);
+user_avatar;аватар;BYTEA;
+Auth - Аутентификация пользователей;;;
+auth_user_id;идентификатор открытой сущности пользователя;INT;PRIMARY KEY REFERENCES Users(user_id)
+auth_email;электронная почта;VARCHAR(50);UNIQUE, NOT NULL
+auth_password_hash;хэш пароля;TEXT;NOT NULL
+Thread - Тред;;;
+thrd_post_id;идентификатор;BIGINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+thrd_author_id;автор;INT;FOREIGN KEY(Users), NOT NULL
+thrd_build_id;сборка;INT;FOREIGN_KEY(Ammo_build)
+thrd_image;изображение;BYTEA;
+thrd_text;текст треда;VARCHAR(5000);NOT NULL
+thrd_date;дата;TIMESTAMP (2) with timezome;NOT NULL DEFAULT now()
+Comment - Комментарий;;;
+comment_id;идентификатор;BIGINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+comment_parent_id;"идентификатор ""родительского"" сообщения";BIGINT;FOREIGN KEY(Comment)
+comment_post_id;идентификатор треда;BIGINT;FOREIGN KEY(Thread), NOT NULL
+comment_author_id;автор;INT;FOREIGN KEY(Users), NOT NULL
+comment_build;сборка;INT;FOREIGN KEY(Ammo_build)
+comment_image;изображение;BYTEA;
+comment_text;текст комментария;VARCHAR(5000);NOT NULL
+comment_date;дата;TIMESTAMP (2) with timezome;NOT NULL DEFAULT now()
