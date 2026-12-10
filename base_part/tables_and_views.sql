@@ -32,7 +32,7 @@ CREATE TABLE Cartridge_case (
     cartidge_case_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     case_manufacturer_id INT REFERENCES Manufacturer(manufacturer_id),
     case_caliber_id SMALLINT REFERENCES Caliber(caliber_id),
-    case_primer_slot SMALLINT REFERENCES Book_primer_slot(book_primer_slot_id),
+    case_primer_slot_id SMALLINT REFERENCES Book_primer_slot(book_primer_slot_id),
     case_model VARCHAR(50) UNIQUE NOT NULL,
     case_length NUMERIC(5, 2) NOT NULL,
     case_width NUMERIC(5, 2) NOT NULL,
@@ -92,13 +92,13 @@ CREATE TABLE Users (
 
 CREATE TABLE Auth (
     auth_user_id INT REFERENCES Users(user_id),
-    auth_email VARCHAR(50) UNIQUE NOT NULL,
+    auth_email VARCHAR(100) UNIQUE NULL,
     auth_password_hash TEXT NOT NULL
 );
 
 CREATE TABLE Ammo_build (
     build_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    build_name VARCHAR(50)  NOT NULL,
+    build_name VARCHAR(100)  NOT NULL,
     build_author_id INT REFERENCES Users(user_id) NOT NULL,
     build_caliber_id SMALLINT REFERENCES Caliber(caliber_id) NOT NULL,
     build_cartridge_case_id INT REFERENCES Cartridge_case(cartidge_case_id),
@@ -107,7 +107,8 @@ CREATE TABLE Ammo_build (
     build_primer_id INT REFERENCES Primer(primer_id),
     build_wad_or_wadcup_id INT REFERENCES Wad_n_cup(wad_n_cup_id),
     build_cup_id INT REFERENCES Wad_n_cup(wad_n_cup_id),
-    build_weight NUMERIC(4, 3),
+    build_powder_height NUMERIC(4, 2),
+    build_weight NUMERIC(6, 3),
     build_cost NUMERIC(7, 2)
 );
 
@@ -123,7 +124,7 @@ CREATE TABLE Thread (
 CREATE TABLE Comment_thread (
     comment_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     comment_parent_id BIGINT REFERENCES Comment_thread(comment_id),
-    comment_thrdgit_id BIGINT REFERENCES Thread(thrd_id) NOT NULL, 
+    comment_thrd_id BIGINT REFERENCES Thread(thrd_id) NOT NULL, 
     comment_author_id INT REFERENCES Users(user_id) NOT NULL,
     comment_build INT REFERENCES Ammo_build(build_id),
     comment_image BYTEA,
