@@ -17,15 +17,6 @@ CREATE TABLE Caliber (
     UNIQUE (caliber_wid, caliber_len)
 );
 
--- Представление калибра патрона
-CREATE VIEW Caliber_view AS
-SELECT
-    caliber_id,
-    caliber_wid,
-    caliber_len,
-    caliber_wid || '/' || caliber_len AS caliber_name -- Весь VIEW нужен только чтобы нормально выводить полное название калибра, избежав проблем парсинга и нормализации
-FROM Caliber;
-
 -- Виды посадончного гнезда капсюля, нужны для отслеживания совместимости гильзы и капсюля
 CREATE TABLE Book_primer_slot (
     book_primer_slot_id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -34,7 +25,7 @@ CREATE TABLE Book_primer_slot (
 
 -- Гильза
 CREATE TABLE Cartridge_case (
-    cartidge_case_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    cartridge_case_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     case_manufacturer_id INT REFERENCES Manufacturer(manufacturer_id), -- Производитель
     case_caliber_id SMALLINT REFERENCES Caliber(caliber_id), -- Калибр
     case_primer_slot_id SMALLINT REFERENCES Book_primer_slot(book_primer_slot_id), -- Посадночное гнездо
@@ -43,7 +34,7 @@ CREATE TABLE Cartridge_case (
     case_width NUMERIC(5, 2) NOT NULL CHECK(case_width > 0), -- Внутренний диаметр гильзы (см), нужен для измерений с объёмом вмещаемого пороха
     case_material VARCHAR(50) NOT NULL, -- Материал гильзы (пластмассовая, железная, латунная, бумажная [она же папковая])
     case_weight NUMERIC(6, 2) NOT NULL CHECK(case_weight > 0), -- Масса (г)
-    case_cost NUMERIC (7, 2) CHECK(case_cost > 0) -- Цена (руб)
+    case_cost NUMERIC (7, 2) CHECK(case_cost > 0) -- Цена (руб\шт)
 );
 
 -- Капсюль, воспламенитель пороха в патроне
@@ -54,7 +45,7 @@ CREATE TABLE Primer (
     prim_model VARCHAR(50) NOT NULL,
     prim_power VARCHAR(20) NOT NULL, -- Мощность (низкая, средняя, высокая)
     prim_weight NUMERIC(6, 2) NOT NULL CHECK(prim_weight > 0), -- Масса (г)
-    prim_cost NUMERIC(7, 2) CHECK(prim_cost > 0), -- Цена (руб)
+    prim_cost NUMERIC(7, 2) CHECK(prim_cost > 0), -- Цена (руб\шт)
     UNIQUE (prim_model, prim_manufacturer_id)
 );
 
@@ -67,7 +58,7 @@ CREATE TABLE Wad_n_cup (
     wad_type VARCHAR(20) NOT NULL, -- Тип детали (пыж, пыж-обтюратор, пыж-контейнер, контейнер)
     wad_length NUMERIC(3, 0) NOT NULL CHECK(wad_length > 0), -- Длина (мм)
     wad_weight NUMERIC(6, 2) NOT NULL CHECK(wad_weight > 0), -- Масса (г)
-    wad_cost NUMERIC(7, 2) CHECK(wad_cost > 0) -- Цена (руб)
+    wad_cost NUMERIC(7, 2) CHECK(wad_cost > 0) -- Цена (руб\шт)
 );
 
 -- Снаряд (пуля, картечь, дробь)
@@ -79,7 +70,7 @@ CREATE TABLE Projectile (
     proj_model VARCHAR(50) NOT NULL,
     proj_type VARCHAR(50) NOT NULL, -- Тип снаряда: пуля, картечь или дробь
     proj_weight NUMERIC(6, 2) NOT NULL CHECK(proj_weight > 0), -- Масса (г)
-    proj_cost NUMERIC(7, 2) CHECK(proj_cost > 0), -- Цена (руб)
+    proj_cost NUMERIC(7, 2) CHECK(proj_cost > 0), -- Цена (руб\шт)
     UNIQUE (proj_manufacturer_id, proj_caliber_id, proj_model)
 );
 
@@ -113,7 +104,7 @@ CREATE TABLE Ammo_build (
     build_name VARCHAR(100)  NOT NULL, -- Название 
     build_author_id INT REFERENCES Users(user_id) NOT NULL, -- Пользователь-автор сборки
     build_caliber_id SMALLINT REFERENCES Caliber(caliber_id) NOT NULL, -- Калибр
-    build_cartridge_case_id INT REFERENCES Cartridge_case(cartidge_case_id), -- Гильза
+    build_cartridge_case_id INT REFERENCES Cartridge_case(cartridge_case_id), -- Гильза
     build_projectile_id INT REFERENCES Projectile(projectile_id), -- Снаряд
     build_powder_id INT REFERENCES Powder(powder_id), -- Порох
     build_primer_id INT REFERENCES Primer(primer_id), -- Капсюль
@@ -139,7 +130,7 @@ CREATE TABLE Comment_thread (
     comment_parent_id BIGINT REFERENCES Comment_thread(comment_id), -- Родительский комментарий. Ссылается на комментарий, в ответ на который создан текущий комментарий. Если комментарий создан не в ответ на другой, то NULL
     comment_thrd_id BIGINT REFERENCES Thread(thrd_id) NOT NULL, -- Тред, под которым написан комментарий.
     comment_author_id INT REFERENCES Users(user_id) NOT NULL, -- Автор комментария
-    comment_build INT REFERENCES Ammo_build(build_id), -- Прикреплённая к комментарию сборка
+    comment_build_id INT REFERENCES Ammo_build(build_id), -- Прикреплённая к комментарию сборка
     comment_image BYTEA, -- Прикреплённое изображение
     comment_text VARCHAR(5000) NOT NULL, -- Текст комментария
     comment_date TIMESTAMPTZ(2) NOT NULL DEFAULT now() -- Время создания комментария, задаётся автоматически

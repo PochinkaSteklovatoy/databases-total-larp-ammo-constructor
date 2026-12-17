@@ -370,7 +370,8 @@ INSERT INTO Users (user_nickname, user_status, user_avatar) VALUES
 ('TrapperNik', 'Капканы и ружьё', NULL),
 ('Yuri_12G', NULL, NULL),
 ('SniperWolf', 'Точный выстрел — залог успеха', NULL),
-('FedorHunt', NULL, NULL);
+('FedorHunt', NULL, NULL),
+('TEST_USER', 'Тестовый пользователь для презентации', NULL); -- Тестовый пользователь для сайтика (кто бы вы ни были, если вы это видите, то эта версия бд используется для сайта)
 
 -- !!!ACHTUNG!!! Здесь везде один и тот же хэш пароля, просто потому что это учётные записи для примера.
 INSERT INTO Auth (auth_user_id, auth_email, auth_password_hash) VALUES
@@ -537,7 +538,7 @@ INSERT INTO Thread (thrd_author_id, thrd_build_id, thrd_image, thrd_text, thrd_d
 (20, NULL, NULL, 'Резкость боя — как проверить в домашних условиях? Без хронографа.', NOW() - INTERVAL '6 hours'),
 (25, NULL, NULL, 'Новичок, нужна помощь с рецептом для 12/70. Хочу собрать первый патрон. С чего начать?', NOW() - INTERVAL '2 hours');
 
-INSERT INTO Comment_thread (comment_parent_id, comment_thrd_id, comment_author_id, comment_build, comment_image, comment_text, comment_date) VALUES
+INSERT INTO Comment_thread (comment_parent_id, comment_thrd_id, comment_author_id, comment_build_id, comment_image, comment_text, comment_date) VALUES
 (NULL, 1, 5,  NULL, NULL, 'Тоже начинал с Полева-6У. Уменьшение навески на 0.1 г дало лучшую кучность на 35 м. Попробуйте.', NOW() - INTERVAL '174 days'),
 (NULL, 1, 10, NULL, NULL, 'У меня на 50 м стабильно 6-7 см. Сокол 2.2, Полева-6У, гильза Феттер, КВ-209.', NOW() - INTERVAL '173 days'),
 (1,    1, 1,  NULL, NULL, 'Спасибо, попробую. На 35 м у меня и так кучно, проблема именно на 50+.', NOW() - INTERVAL '172 days'),
