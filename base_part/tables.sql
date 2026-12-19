@@ -68,7 +68,7 @@ CREATE TABLE Projectile (
     proj_caliber_id SMALLINT REFERENCES Caliber(caliber_id) NOT NULL,
     proj_container_id INT REFERENCES Wad_n_cup(wad_n_cup_id), -- Контейнер, если он нужен для снаряда
     proj_model VARCHAR(50) NOT NULL,
-    proj_type VARCHAR(50) NOT NULL, -- Тип снаряда: пуля, картечь или дробь
+    proj_type VARCHAR(50) NOT NULL, -- Тип снаряда: калиберная пуля, подкалиберная пуля, картечь или дробь
     proj_weight NUMERIC(6, 2) NOT NULL CHECK(proj_weight > 0), -- Масса (г)
     proj_cost NUMERIC(7, 2) CHECK(proj_cost > 0), -- Цена (руб\шт)
     UNIQUE (proj_manufacturer_id, proj_caliber_id, proj_model)

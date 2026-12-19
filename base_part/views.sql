@@ -86,26 +86,31 @@ SELECT
     u.user_nickname              AS build_author_nickname,
     cal_v.caliber_name           AS build_caliber,
     ab.build_cartridge_case_id   AS build_cartridge_case_id,
-    cc.case_model                AS build_case_model,
+    cc_v.case_model              AS build_case_model,
+    cc_v.case_material           AS build_case_type,
     ab.build_projectile_id       AS build_projectile_id,
     pro.proj_model               AS build_proj_model,
+    pro.proj_type                AS build_proj_type,
     ab.build_powder_id           AS build_powder_id,
     po.powd_model                AS build_powd_model,
     ab.build_primer_id           AS build_primer_id,
-    pr.prim_model                AS build_prim_model,
+    pr_v.prim_model              AS build_prim_model,
+    pr_v.prim_slot_type          AS build_prim_type,
     ab.build_wad_or_wadcup_id    AS build_wad_or_wadcup_id,
-    wc_wadcup.wad_model          AS build_wad_or_wadcup_model,
+    wc_v_wadcup.wad_model        AS build_wad_or_wadcup_model,
+    wc_v_wadcup.wad_type         AS build_wad_or_wadcup_type,
     ab.build_cup_id              AS build_cup_id,
-    wc_cup.wad_model             AS build_cup_model,
+    wc_v_cup.wad_model           AS build_cup_model,
+    wc_v_cup.wad_type            AS build_cup_type,
     ab.build_powder_height       AS build_powder_height,
     ab.build_weight              AS build_weight,
     ab.build_cost                AS build_cost
 FROM ammo_build ab
 JOIN users u ON u.user_id = ab.build_author_id
 JOIN caliber_view cal_v ON cal_v.caliber_id = ab.build_caliber_id
-JOIN cartridge_case cc ON cc.cartridge_case_id = ab.build_cartridge_case_id
+JOIN cartridge_case_view cc_v ON cc_v.cartridge_case_id = ab.build_cartridge_case_id
 JOIN projectile pro ON pro.projectile_id = ab.build_projectile_id
 JOIN powder po ON po.powder_id = ab.build_powder_id
-JOIN primer pr ON pr.primer_id = ab.build_primer_id
-JOIN wad_n_cup wc_wadcup ON wc_wadcup.wad_n_cup_id = ab.build_wad_or_wadcup_id
-LEFT JOIN wad_n_cup wc_cup ON wc_cup.wad_n_cup_id = ab.build_cup_id;
+JOIN primer_view pr_v ON pr_v.primer_id = ab.build_primer_id
+JOIN wad_n_cup_view wc_v_wadcup ON wc_v_wadcup.wad_n_cup_id = ab.build_wad_or_wadcup_id
+LEFT JOIN wad_n_cup_view wc_v_cup ON wc_v_cup.wad_n_cup_id = ab.build_cup_id;
