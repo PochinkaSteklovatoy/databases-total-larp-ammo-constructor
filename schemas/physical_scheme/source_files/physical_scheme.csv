@@ -1,0 +1,94 @@
+Атрибут;Описание;Тип данных;Ограничения
+Manufacturer - Производитель;;;
+manufacturer_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+manufacturer_name;название компании;VARCHAR(50);UNIQUE, NOT NULL
+manufacturer_link;ссылка на сайт;VARCHAR(500);
+Caliber - Калибр;;;
+caliber_id;идентификатор;SMALLINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+caliber_wid;ширина калибра;VARCHAR(50);NOT NULL
+caliber_len;длина калибра (мм);NUMERIC(3);NOT NULL CHECK(caliber_len > 0)
+Book_primer_slot - Тип капсюльного гнезда;;;
+book_primer_slot_id;идентификатор;SMALLINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY 
+bps_type;тип гнезда;VARCHAR(50);UNIQUE, NOT NULL
+Сartridge_case - Гильза;;;
+cartridge_case_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+case_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL, CHECK > 0
+case_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL, CHECK > 0
+case_primer_slot_id;капслюльное гнездо;SMALLINT;FOREIGN KEY(Book_primer_slot), NOT NULL, CHECK > 0
+case_model;модель;VARCHAR(50);NOT NULL
+case_length;длина гильзы (мм);NUMERIC(5, 2);NOT NULL, CHECK > 0
+case_width;внутренний диаметр гильзы (см);NUMERIC(5, 2);NOT NULL, CHECK > 0
+case_material;материал гильзы;VARCHAR(50);NOT NULL
+case_weight;масса (г);NUMERIC(6, 2);NOT NULL, CHECK > 0
+case_cost;цена (руб\шт);NUMERIC(7,2);CHECK > 0
+Projectile - Снаряд;;;
+projectile_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+proj_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+proj_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL
+proj_container_id;контейнер;INT;FOREIGN KEY (Wad_n_cup)
+proj_model;модель;VARCHAR(50);NOT NULL
+proj_type;тип снаряда;VARCHAR(50);NOT NULL
+proj_weight;масса (г);NUMERIC(6, 2);NOT NULL, CHECK > 0
+proj_cost;цена (руб\шт);NUMERIC(7,2);CHECK > 0
+Powder - Порох;;;
+powder_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+powd_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+powd_model;модель;VARCHAR(50);NOT NULL
+powd_density;насыпная плотность (г\см^3);NUMERIC(4, 3);NOT NULL, CHECK > 0
+powd_cost;цена (руб\кг);NUMERIC(7,2);CHECK > 0
+Primer - Капсюль;;;
+primer_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+prim_manufacturer_id;производитель;INT;FOREIGN KEY (Manufacturer), NOT NULL
+prim_slot_type;посадочное гнездо;SMALLINT;FROEIGN KEY(Book_primer_slot), NOT NULL
+prim_model;модель;VARCHAR(50);NOT NULL
+prim_power;мощность;VARCHAR(20);NOT NULL
+prim_weight;масса (г);NUMERIC(6, 2);NOT NULL, CHECK > 0
+prim_cost;цена (руб\шт);NUMERIC(7,2);CHECK > 0
+Wad_n_cup - Пыж/Контейнер;;;
+wad_n_cup_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+wad_manufacturer_id;производитель;INT;FOREIGN KEY(Manufacturer), NOT NULL
+wad_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL
+wad_model;модель;VARCHAR(50);NOT NULL
+wad_type;тип (пыж/контейнер/пыж-контейнер);VARCHAR(20);NOT NULL
+wad_length;длина (мм);NUMERIC(3);CHECK > 0
+wad_weight;масса (г);NUMERIC(6, 2);NOT NULL, CHECK > 0
+wad_cost;цена (руб\шт);NUMERIC(7,2);CHECK > 0
+Ammo_build - Сборка патрона;;;
+build_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+build_name;название сборки;VARCHAR(100);NOT NULL
+build_author_id;пользователь-автор;INT;FOREIGN KEY(Users), NOT NULL
+build_caliber_id;калибр;SMALLINT;FOREIGN KEY(Caliber), NOT NULL
+build_cartridge_case_id;модель гильзы;INT;FOREIGN KEY(Cartridge_case)
+build_projectile_id;модель снаряда;INT;FOREIGN KEY(Projectile)
+build_powder_id;модель пороха;INT;FOREIGN KEY(Powder)
+build_primer_id;модель капсюля;INT;FOREIGN KEY(Primer)
+build_wad_or_wadcup_id;модель пыжа (пыжа-контейнера);INT;FOREIGN KEY(Wad_n_cup)
+buld_cup_id;модель контейнера (Если в wad_or_wadcup не пыж-контейнер);INT;FOREIGN KEY(Wad_n_cup)
+build_powder_height;высота столбика пороха (см);NUMERIC(4, 2);CHECK > 0
+build_weight;масса сборки (г);NUMERIC(6, 3);CHECK > 0
+build_cost;суммарная стоимость сборки (руб\шт);NUMERIC(7,2);CHECK > 0
+Users - Пользователь;;;
+user_id;идентификатор;INT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+user_nickname;имя пользователя;VARCHAR(100);UNIQUE, NOT NULL
+user_status;статус;VARCHAR(500);
+user_avatar;аватар;BYTEA;
+Auth - Аутентификация пользователей;;;
+auth_user_id;идентификатор открытой сущности пользователя;INT;PRIMARY KEY REFERENCES Users(user_id)
+auth_email;электронная почта;VARCHAR(50);UNIQUE, NOT NULL
+auth_password_hash;хэш пароля;TEXT;NOT NULL
+Thread - Тред;;;
+thrd_post_id;идентификатор;BIGINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+thrd_author_id;автор;INT;FOREIGN KEY(Users), NOT NULL
+thrd_build_id;сборка;INT;FOREIGN_KEY(Ammo_build)
+thrd_image;изображение;BYTEA;
+thrd_text;текст треда;VARCHAR(5000);NOT NULL
+thrd_date;дата;TIMESTAMP (2) with timezome now();NOT NULL DEFAULT
+Comment - Комментарий;;;
+comment_id;идентификатор;BIGINT;PRIMARY KEY, GENERATED ALWAYS AS IDENTITY
+comment_parent_id;"идентификатор ""родительского"" сообщения";BIGINT;FOREIGN KEY(Comment)
+comment_thrd_id;идентификатор треда;BIGINT;FOREIGN KEY(Thread), NOT NULL
+comment_author_id;автор;INT;FOREIGN KEY(Users), NOT NULL
+comment_build;сборка;INT;FOREIGN KEY(Ammo_build)
+comment_image;изображение;BYTEA;
+comment_text;текст комментария;VARCHAR(5000);NOT NULL
+comment_date;дата;TIMESTAMP (2) with timezome now();NOT NULL DEFAULT
