@@ -40,7 +40,17 @@ INSERT INTO Manufacturer (manufacturer_name, manufacturer_link) VALUES
 ('Cheddite', 'https://www.cheddite.com'),
 ('Fiocchi', 'https://www.fiocchi.com'),
 ('IGLA', 'https://igla-patron.ru'),
-('RIO', 'https://www.rioammo.com');
+('RIO', 'https://www.rioammo.com'),
+('Baschieri & Pellagri', 'https://www.baschieri-pellagri.com'),
+('Lyalvale Express', 'https://www.lyalvaleexpress.com'),
+('Hull Cartridge', 'https://www.hullcartridge.com'),
+('Eley', 'https://www.eley.co.uk'),
+('Gamebore', 'https://www.gamebore.com'),
+('Bornaghi', 'https://www.bornaghi.it'),
+('CBC', 'https://www.cbc.com.br'),
+('Sellier & Bellot', 'https://www.sellier-bellot.cz'),
+('Стрела', NULL),
+('Мастер-Дробь', NULL);
 
 INSERT INTO Caliber (caliber_wid, caliber_len) VALUES
 ('.410', 65),
@@ -58,14 +68,23 @@ INSERT INTO Caliber (caliber_wid, caliber_len) VALUES
 ('20', 76),
 ('24', 65),
 ('28', 70),
-('32', 70);
+('32', 70),
+('10', 76),
+('16', 76),
+('24', 70),
+('24', 76),
+('28', 65),
+('28', 76),
+('32', 65),
+('32', 76);
 
 INSERT INTO Book_primer_slot (
     bps_type 
 ) VALUES
 ('еврокапсюль'),
 ('жевело'),
-('цбо');
+('цбо'),
+('боксер');
 
 INSERT INTO Cartridge_case (
     case_manufacturer_id,
@@ -103,7 +122,21 @@ INSERT INTO Cartridge_case (
 (10, 6, 1, 'Азот 12/70', 70.00, 18.50, 'пластик', 8.50, 24.00),
 (10, 12, 1, 'Азот 20/70', 70.00, 15.60, 'пластик', 6.80, NULL),
 (5, 3, 1, 'Техкрим .410/76', 76.00, 10.40, 'пластик', 5.00, NULL),
-(5, 1, 1, 'Техкрим .410/65', 65.00, 10.40, 'пластик', 4.50, NULL);
+(5, 1, 1, 'Техкрим .410/65', 65.00, 10.40, 'пластик', 4.50, NULL),
+(42, 6, 1, 'B&P 12/70', 70.00, 18.50, 'пластик', 8.40, 18.50),
+(43, 6, 1, 'Express 12/70', 70.00, 18.50, 'пластик', 8.40, 21.00),
+(44, 7, 1, 'Hull 12/76', 76.00, 18.50, 'пластик', 9.10, 26.00),
+(45, 6, 1, 'Eley 12/70', 70.00, 18.50, 'пластик', 8.30, 24.50),
+(46, 7, 1, 'Gamebore 12/76', 76.00, 18.50, 'пластик', 9.20, NULL),
+(47, 13, 1, 'Bornaghi 20/76', 76.00, 15.60, 'пластик', 7.20, 22.00),
+(48, 12, 4, 'CBC 20/70 (боксер)', 70.00, 15.60, 'пластик', 6.90, 17.50),
+(49, 6, 4, 'S&B 12/70 (боксер)', 70.00, 18.50, 'пластик', 8.60, 28.00),
+(49, 7, 4, 'S&B 12/76 (боксер)', 76.00, 18.50, 'пластик', 9.30, NULL),
+(50, 6, 2, 'Стрела 12/70 (жевело)', 70.00, 18.50, 'пластик', 8.70, 15.00),
+(50, 5, 1, 'Стрела 12/65', 65.00, 18.50, 'пластик', 8.10, 14.00),
+(51, 1, 1, 'Мастер-Дробь .410/65', 65.00, 10.40, 'пластик', 4.70, 9.50),
+(51, 3, 1, 'Мастер-Дробь .410/76', 76.00, 10.40, 'пластик', 5.20, 11.00),
+(1, 8, 2, 'Феттеръ 12/89 (жевело)', 89.00, 18.50, 'пластик', 10.20, 32.00);
 
 INSERT INTO Primer (
     prim_manufacturer_id,
@@ -147,7 +180,19 @@ FROM (VALUES
     ('Fiocchi', 'еврокапсюль', '616 Gold', 'высокая', 6.14, NULL),
     ('Fiocchi', 'еврокапсюль', '616 Magnum', 'высокая', 6.14, NULL),
     ('MAXAM', 'еврокапсюль', 'Type 209', 'средняя', 6.20, NULL),
-    ('RIO', 'еврокапсюль', 'RIO 209', 'высокая', 6.20, 5.00)
+    ('RIO', 'еврокапсюль', 'RIO 209', 'высокая', 6.20, 5.00),
+    ('Baschieri & Pellagri', 'еврокапсюль', 'B&P 209', 'средняя', 6.20, 12.00),
+    ('Baschieri & Pellagri', 'еврокапсюль', 'B&P 209 Magnum', 'высокая', 6.20, NULL),
+    ('CBC', 'боксер', 'CBC 209', 'средняя', 5.80, 9.00),
+    ('CBC', 'боксер', 'CBC 209 Mag', 'высокая', 5.80, NULL),
+    ('Sellier & Bellot', 'боксер', 'S&B 209', 'средняя', 5.90, 11.50),
+    ('Sellier & Bellot', 'еврокапсюль', 'S&B 209E', 'высокая', 6.10, NULL),
+    ('Eley', 'еврокапсюль', 'Eley 209', 'высокая', 6.15, 14.00),
+    ('Gamebore', 'еврокапсюль', 'Gamebore 209', 'средняя', 6.20, 10.50),
+    ('Hull Cartridge', 'еврокапсюль', 'Hull 209', 'высокая', 6.20, NULL),
+    ('Муром', 'еврокапсюль', 'КВ-209С (спорт)', 'высокая', 6.50, NULL),
+    ('Краснознамёнец', 'жевело', 'КВ-21М', 'высокая', 7.60, NULL),
+    ('Муром', 'цбо', 'ЦБО-М', 'низкая', 5.10, 7.50)
 ) AS v(manufacturer_name, slot_type, model, power, weight, cost)
 JOIN Manufacturer m ON m.manufacturer_name = v.manufacturer_name
 JOIN Book_primer_slot bps ON bps.bps_type = v.slot_type;
@@ -210,7 +255,22 @@ INSERT INTO Wad_n_cup (
 (31, 6, 'Пыж пробковый 12к 10мм (Военохот)', 'пыж', 10, 0.60, NULL),
 (31, 6, 'Пыж пробковый 12к 10мм (Военохот, латунь)', 'пыж', 10, 0.60, NULL),
 (19, 6, 'Контейнер НХП+ 12к (32-34 г)', 'контейнер', 40, 1.00, 0.60),
-(19, 12, 'Контейнер НХП+ 20к (17-18 г)', 'контейнер', 33, 1.00, 0.60);
+(19, 12, 'Контейнер НХП+ 20к (17-18 г)', 'контейнер', 33, 1.00, 0.60),
+(43, 6, 'Express 12к H17', 'пыж-контейнер', 40, 2.40, 2.20),
+(43, 6, 'Express 12к H21', 'пыж-контейнер', 44, 2.60, 2.50),
+(42, 6, 'B&P 12к H17', 'пыж-контейнер', 40, 2.35, 3.10),
+(42, 13, 'B&P 20к H17', 'пыж-контейнер', 36, 2.10, 2.90),
+(47, 6, 'Bornaghi 12к H18', 'пыж-контейнер', 41, 2.45, NULL),
+(48, 12, 'CBC 20к пластиковый', 'пыж-контейнер', 36, 2.10, 1.70),
+(49, 6, 'S&B 12к H16', 'пыж-контейнер', 39, 2.30, 2.60),
+(50, 6, 'Стрела 12к H14', 'пыж-контейнер', 14, 0.95, 1.20),
+(50, 6, 'Стрела 12к H26', 'пыж', 26, 0.72, 1.40),
+(51, 1, 'Мастер-Дробь .410к H12', 'пыж-контейнер', 12, 0.60, 1.10),
+(51, 12, 'Мастер-Дробь 20к H18', 'пыж-контейнер', 18, 0.85, 1.30),
+(51, 6, 'Мастер-Дробь 12к H23', 'пыж-контейнер', 23, 1.05, 1.60),
+(10, 6, 'Азот H17', 'пыж-контейнер', 17, 1.00, 3.20),
+(10, 12, 'Азот 20к H18', 'пыж-контейнер', 18, 0.90, NULL),
+(5, 6, 'Техкрим 12к контейнер', 'контейнер', 30, 1.00, 1.90);
 
 INSERT INTO Projectile (
     proj_manufacturer_id,
@@ -280,7 +340,26 @@ INSERT INTO Projectile (
 (5, 13, 25, 'Техкрим картечь 8,0 Магнум', 'картечь', 28.00, 110.00),
 (5, 3, NULL, 'Байбак (Техкрим)', 'калиберная пуля', 16.00, 77.00),
 (5, 3, NULL, 'Стриж цинк (Техкрим)', 'калиберная пуля', 16.00, 95.00),
-(5, 3, NULL, 'FMJ 18 (Техкрим)', 'калиберная пуля', 18.00, 100.00);
+(5, 3, NULL, 'FMJ 18 (Техкрим)', 'калиберная пуля', 18.00, 100.00),
+(42, 6, 53, 'B&P Competition №7', 'дробь', 28.00, 45.00),
+(42, 6, 53, 'B&P Competition №5', 'дробь', 28.00, 45.00),
+(43, 6, 51, 'Express №6', 'дробь', 32.00, 38.00),
+(44, 7, 52, 'Hull №4', 'дробь', 36.00, 54.00),
+(45, 6, 51, 'Eley №5', 'дробь', 32.00, 49.00),
+(46, 7, 52, 'Gamebore №3', 'дробь', 36.00, 58.00),
+(47, 6, 55, 'Bornaghi №7', 'дробь', 28.00, 41.00),
+(48, 12, 56, 'CBC 20к №0', 'картечь', 25.00, 36.00),
+(49, 6, 57, 'S&B картечь 8,5', 'картечь', 32.00, 44.00),
+(50, 6, 58, 'Стрела №2', 'дробь', 32.00, 29.00),
+(50, 6, 58, 'Стрела №5', 'дробь', 32.00, 29.00),
+(50, 13, 61, 'Стрела 20к №4', 'дробь', 25.00, 27.00),
+(51, 1, 60, '.410 №7', 'дробь', 14.00, 19.00),
+(51, 3, 60, '.410 картечь 5,5', 'картечь', 16.00, 21.00),
+(51, 6, 62, 'Мастер-Дробь №3', 'дробь', 32.00, 31.00),
+(42, 13, 54, 'B&P 20к №6', 'дробь', 25.00, 39.00),
+(48, 12, NULL, 'CBC 20к пуля', 'калиберная пуля', 25.00, 42.00),
+(49, 7, NULL, 'S&B 12/76 пуля', 'калиберная пуля', 32.00, 51.00),
+(45, 6, 51, 'Eley Impax №6', 'дробь', 32.00, 47.00);
 
 INSERT INTO Powder (powd_manufacturer_id, powd_model, powd_density, powd_cost)
 SELECT m.manufacturer_id, v.model, v.density, v.cost
@@ -316,7 +395,16 @@ JOIN (VALUES
     ('Alliant Powder', 'Blue Dot', 0.650, NULL),
     ('Hodgdon', 'Titewad', 0.650, NULL),
     ('Hodgdon', 'Clays', 0.680, NULL),
-    ('Hodgdon', 'International', 0.680, NULL)
+    ('Hodgdon', 'International', 0.680, NULL),
+    ('Alliant Powder', 'Red Dot', 0.600, NULL),
+    ('Alliant Powder', 'Green Dot', 0.600, 20500.00),
+    ('Hodgdon', 'Longshot', 0.630, NULL),
+    ('Hodgdon', 'HS-6', 0.590, 19500.00),
+    ('Vihtavuori', 'N350', 0.630, 19000.00),
+    ('Vihtavuori', '3N37', 0.610, NULL),
+    ('MAXAM', 'CSB1', 0.570, 21500.00),
+    ('Nobel Sport', 'A2', 0.560, NULL),
+    ('Азот', 'Ирбис-Охота 32', 0.600, 7200.00)
 ) AS v(manufacturer_name, model, density, cost)
 ON m.manufacturer_name = v.manufacturer_name;
 
@@ -371,7 +459,16 @@ INSERT INTO Users (user_nickname, user_status, user_avatar) VALUES
 ('Yuri_12G', NULL, NULL),
 ('SniperWolf', 'Точный выстрел — залог успеха', NULL),
 ('FedorHunt', NULL, NULL),
-('TEST_USER', 'Тестовый пользователь для презентации', NULL); -- Тестовый пользователь для сайтика (кто бы вы ни были, если вы это видите, то эта версия бд используется для сайта)
+('ПатронМастер', 'Переснаряжаю с 1998 года', decode('89504E470D0A1A0A', 'hex')),
+('УткаЛетит', NULL, NULL),
+('IgorHunt', 'Люблю 20-й калибр', NULL),
+('Дробь55', NULL, decode('01020304', 'hex')),
+('КабанийСлед', 'Охота на копытных', NULL),
+('Petr_12', NULL, NULL),
+('СтендСтрелок', 'Спортивный стенд', NULL),
+('ИрбисFan', 'Порох — это искусство', NULL),
+('ЛисаВКустах', NULL, NULL),
+('Wad_Collector', 'Коллекционирую пыжи', decode('DEADBEEF', 'hex'));
 
 -- !!!ACHTUNG!!! Здесь везде один и тот же хэш пароля, просто потому что это учётные записи для примера.
 INSERT INTO Auth (auth_user_id, auth_email, auth_password_hash) VALUES
@@ -424,7 +521,19 @@ INSERT INTO Auth (auth_user_id, auth_email, auth_password_hash) VALUES
 (47, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
 (48, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
 (49, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
-(50, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS');
+(50, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(51, 'patronmaster@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(52, 'utka.letit@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(53, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(54, 'drob55@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(55, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(56, 'petr12@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(57, 'stend@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(58, 'irbis.fan@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(1, 'ivan.hunter@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(2, 'petrovich@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(21, 'mike.hunting@example.com', '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS'),
+(3, NULL, '$2b$12$ZEt8uhLuCCK9na/f6VNgiOeRr.wx0GtxC5A8fSr/tpdUzQYzfsQkS');
 
 INSERT INTO Ammo_build (
     build_name,
@@ -484,7 +593,22 @@ INSERT INTO Ammo_build (
 -- ===== .410/65 =====
 ('.410/65 Байбак', 36, 1, 26, 58, 23, 12, 41, NULL, 1.12, 29.690, 116.45),
 ('.410/65 Стриж', 37, 1, 26, 59, 24, 13, 41, NULL, 1.18, 29.690, 96.45),
-('.410/65 FMJ', 38, 1, 26, 60, 25, 15, 41, NULL, 1.25, 31.390, 101.45);
+('.410/65 FMJ', 38, 1, 26, 60, 25, 15, 41, NULL, 1.25, 31.390, 101.45),
+('Дробовой стандарт 12/70 (копия)', 2, 6, 5, 17, 20, 2, 3, NULL, 1.82, 53.250, 40.95),
+('Убойный 12/70 — тест 2', 1, 6, 1, 1, 13, 1, 14, NULL, 1.65, 52.000, 89.30),
+('Убойный 12/70 — облегчённый', 1, 6, 1, 1, 13, 1, 14, NULL, 1.55, 50.500, 87.30),
+('Стрела №5 12/70', 51, 6, 36, 71, (SELECT powder_id FROM Powder WHERE powd_model = 'Сокол'), (SELECT primer_id FROM Primer WHERE prim_model = 'КВ-21М'), 58, NULL, 1.70, 50.200, 74.90),
+('Стрела №2 12/70', 51, 6, 36, 70, (SELECT powder_id FROM Powder WHERE powd_model = 'Сокол'), (SELECT primer_id FROM Primer WHERE prim_model = 'КВ-21М'), 58, NULL, 1.70, 50.200, 74.90),
+('Мастер-Дробь 12/70 №3', 50, 6, 34, 75, (SELECT powder_id FROM Powder WHERE powd_model = 'Red Dot'), (SELECT primer_id FROM Primer WHERE prim_model = 'S&B 209'), 62, NULL, 1.75, 51.300, 67.80),
+('Bornaghi 20/76 №6', 52, 13, 32, 76, (SELECT powder_id FROM Powder WHERE powd_model = 'Green Dot'), (SELECT primer_id FROM Primer WHERE prim_model = 'B&P 209 Magnum'), 54, NULL, 1.40, 40.800, 79.70),
+('20/70 картечь CBC', 53, 12, 33, 68, (SELECT powder_id FROM Powder WHERE powd_model = 'Longshot'), (SELECT primer_id FROM Primer WHERE prim_model = 'CBC 209'), 56, NULL, 1.30, 43.000, 101.80),
+('12/76 Hull №4', 54, 7, 29, 64, (SELECT powder_id FROM Powder WHERE powd_model = 'Longshot'), (SELECT primer_id FROM Primer WHERE prim_model = 'Hull 209'), 52, NULL, 2.10, 62.000, 125.80),
+('12/70 Eley №5', 55, 6, 30, 65, (SELECT powder_id FROM Powder WHERE powd_model = 'N350'), (SELECT primer_id FROM Primer WHERE prim_model = 'Eley 209'), 51, NULL, 1.80, 53.000, 104.00),
+('12/70 без гильзы (пуля)', 55, 6, NULL, 1, (SELECT powder_id FROM Powder WHERE powd_model = 'Сокол'), (SELECT primer_id FROM Primer WHERE prim_model = 'Eley 209'), 14, NULL, 1.60, 50.000, 74.40),
+('12/70 только калибр', 56, 6, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+('12/70 дробь без пороха', 56, 6, 36, 75, NULL, (SELECT primer_id FROM Primer WHERE prim_model = 'КВ-21М'), 62, NULL, NULL, 50.000, 40.50),
+('Стрела №2 12/70 (вариант 2)', 51, 6, 36, 70, (SELECT powder_id FROM Powder WHERE powd_model = 'HS-6'), (SELECT primer_id FROM Primer WHERE prim_model = 'КВ-21М'), 58, NULL, 1.78, 51.000, 93.60),
+('12/89 магнум Феттер', 54, 8, 40, 1, (SELECT powder_id FROM Powder WHERE powd_model = 'Сунар-Магнум'), (SELECT primer_id FROM Primer WHERE prim_model = 'КВ-21М'), 2, NULL, 2.30, 68.500, 152.00);
 
 INSERT INTO Thread (thrd_author_id, thrd_build_id, thrd_image, thrd_text, thrd_date) VALUES
 (1, 1, NULL, 'Собрал наконец свой первый патрон по рецепту Полева-6У на Соколе. Результат на 50 метрах — куча 8 см. Кто-нибудь пробовал уменьшить навеску пороха на 0.1 г?', NOW() - INTERVAL '175 days'),
@@ -536,7 +660,22 @@ INSERT INTO Thread (thrd_author_id, thrd_build_id, thrd_image, thrd_text, thrd_d
 (10, NULL, NULL, 'Ручное снаряжение — советы новичку. С чего начать, что купить в первую очередь?', NOW() - INTERVAL '24 hours'),
 (15, NULL, NULL, 'Кучность — как улучшить? Стреляю с упора, но всё равно разброс. Советы?', NOW() - INTERVAL '12 hours'),
 (20, NULL, NULL, 'Резкость боя — как проверить в домашних условиях? Без хронографа.', NOW() - INTERVAL '6 hours'),
-(25, NULL, NULL, 'Новичок, нужна помощь с рецептом для 12/70. Хочу собрать первый патрон. С чего начать?', NOW() - INTERVAL '2 hours');
+(25, NULL, NULL, 'Новичок, нужна помощь с рецептом для 12/70. Хочу собрать первый патрон. С чего начать?', NOW() - INTERVAL '2 hours'),
+(1, 1, NULL, 'Ещё один отчёт по «Убойному 12/70»: после замены капсюля на КВ-209 разброс уменьшился. Кто пробовал с Сунаром-35?', NOW() - INTERVAL '1 day'),
+(1, 40, NULL, 'Повторил свой первый рецепт — результат тот же. Проверяю стабильность партии.', NOW() - INTERVAL '10 hours'),
+(5, 39, NULL, 'Сравнил «Дробовой стандарт» в двух исполнениях — разница только в названии. Кто-нибудь видит отличия?', NOW() - INTERVAL '22 hours'),
+(10, NULL, NULL, 'Подскажите, где искать гильзы 20/65? В продаже почти не встречаются.', NOW() - INTERVAL '2 days'),
+(51, 42, decode('89504E470D0A1A0A', 'hex'), 'Первый опыт со «Стрелой №5» на 12/70 — фото мишени. Кучность 7 см на 35 м.', NOW() - INTERVAL '3 days'),
+(51, 43, NULL, '«Стрела №2» на той же навеске — сравниваю с №5. Кто пробовал обе?', NOW() - INTERVAL '2 days'),
+(52, 45, NULL, 'Bornaghi 20/76 — неожиданно мягкая отдача. Порох Green Dot, капсюль B&P.', NOW() - INTERVAL '4 days'),
+(53, 46, NULL, 'Картечь CBC на 20/70 с боксером — кто проверял на косуле?', NOW() - INTERVAL '5 days'),
+(54, 47, NULL, 'Hull 12/76: снарядил №4 на Longshot. Отдача ощутимая, но осыпь ровная.', NOW() - INTERVAL '6 days'),
+(55, 48, NULL, 'Eley №5 на N350 — делюсь рецептом. Интересует, не перебор ли с навеской.', NOW() - INTERVAL '7 days'),
+(56, 50, NULL, 'А можно ли вообще сохранить сборку без гильзы и пороха? Проверяю, как работает калькулятор.', NOW() - INTERVAL '8 days'),
+(57, NULL, decode('DEADBEEF', 'hex'), 'Фото станка после переделки. Кто-нибудь ставил электронный дозатор?', NOW() - INTERVAL '9 days'),
+(50, 44, NULL, 'Мастер-Дробь №3 на боксерной гильзе S&B — полёт нормальный.', NOW() - INTERVAL '11 days'),
+(49, 53, NULL, '12/89: собрал магнум на Феттере с Сунаром-Магнум. Кто-нибудь реально использует 89-ю гильзу?', NOW() - INTERVAL '13 days'),
+(60, NULL, NULL, 'Коллекционирую пыжи разных производителей. Показывайте свои находки.', NOW() - INTERVAL '15 days');
 
 INSERT INTO Comment_thread (comment_parent_id, comment_thrd_id, comment_author_id, comment_build_id, comment_image, comment_text, comment_date) VALUES
 (NULL, 1, 5,  NULL, NULL, 'Тоже начинал с Полева-6У. Уменьшение навески на 0.1 г дало лучшую кучность на 35 м. Попробуйте.', NOW() - INTERVAL '174 days'),
@@ -638,4 +777,30 @@ INSERT INTO Comment_thread (comment_parent_id, comment_thrd_id, comment_author_i
 (NULL, 25, 42, NULL, NULL, 'FMJ 18 — на бобра хорошо, на лису — тоже. Но для тренировки дороговато.', NOW() - INTERVAL '69 days'),
 (NULL, 25, 21, NULL, NULL, 'А я для лисы предпочитаю обычную пулю. FMJ как-то не зашёл.', NOW() - INTERVAL '68 days'),
 (97,   25, 10, NULL, NULL, 'Спасибо! А какая навеска пороха?', NOW() - INTERVAL '67 days'),
-(98,   25, 42, NULL, NULL, 'У каждого свой вкус. Главное — попадать.', NOW() - INTERVAL '66 days');
+(98,   25, 42, NULL, NULL, 'У каждого свой вкус. Главное — попадать.', NOW() - INTERVAL '66 days'),
+(NULL, 51, 2, NULL, NULL, 'С КВ-209 разброс действительно меньше. А что с Жевело-Н на той же навеске?', NOW() - INTERVAL '23 hours'),
+(NULL, 51, 7, NULL, NULL, 'Пробовал с Жевело-Н — чуть жёстче, но стабильно. Главное — не менять партию пороха.', NOW() - INTERVAL '22 hours'),
+(NULL, 52, 5, NULL, NULL, 'Партия получилась как первая, всё повторилось один в один.', NOW() - INTERVAL '9 hours'),
+(NULL, 52, 18, NULL, NULL, 'А гильзы из одной партии? У меня при смене партии гильз кучность плывёт.', NOW() - INTERVAL '8 hours'),
+(NULL, 53, 2, 39, NULL, 'Похоже, сборка просто скопирована под другим названием. Для теста запросов — идеальный пример.', NOW() - INTERVAL '20 hours'),
+(NULL, 53, 15, NULL, NULL, 'А навеска та же 2.2? Если да, то это дубль.', NOW() - INTERVAL '19 hours'),
+(NULL, 54, 21, NULL, NULL, '20/65 — редкий калибр. Я заказывал у Игоря Рязань, он делает на заказ.', NOW() - INTERVAL '1 day'),
+(NULL, 54, 12, NULL, NULL, 'Иногда встречаются старой выделки, но лучше поискать у мастеров.', NOW() - INTERVAL '22 hours'),
+(NULL, 55, 11, 42, NULL, 'Кучность для «Стрелы» отличная. Навеску Сокола не меняли?', NOW() - INTERVAL '2 days'),
+(NULL, 55, 13, NULL, NULL, 'Судя по фото, осыпь ровная. Хороший результат для бюджетного рецепта.', NOW() - INTERVAL '46 hours'),
+(NULL, 56, 52, NULL, NULL, '№2 по ощущениям плотнее ложится, чем №5, хотя навеска та же.', NOW() - INTERVAL '44 hours'),
+(NULL, 57, 2, NULL, NULL, 'Green Dot для 20-го — отличный выбор. Ещё попробуйте PSB03.', NOW() - INTERVAL '3 days'),
+(NULL, 58, 15, NULL, NULL, 'Картечь 8.0 на косулю — с 30 метров работает. Дальше не советую.', NOW() - INTERVAL '4 days'),
+(NULL, 59, 51, 47, NULL, 'Longshot на 36 г — навеску лучше не поднимать. Отдача и так на грани.', NOW() - INTERVAL '5 days'),
+(NULL, 60, 2, NULL, NULL, 'N350 — быстрый. Для 32 г дроби может быть многовато давления, проверьте по хронографу.', NOW() - INTERVAL '6 days'),
+(NULL, 62, 14, NULL, decode('89504E47', 'hex'), 'Хороший станок. А фото готовых патронов будет?', NOW() - INTERVAL '8 days'),
+(NULL, 63, 21, 44, NULL, 'Боксерная гильза S&B отлично переснаряжается, но капсюль нужен только боксерный.', NOW() - INTERVAL '10 days'),
+(NULL, 64, 12, 53, NULL, '89-я гильза — это уже почти 12/76 магнум, только длиннее. С Сунаром-Магнум должно работать.', NOW() - INTERVAL '12 days'),
+(NULL, 65, 30, NULL, NULL, 'У меня есть пробковые пыжи 12к разных производителей — могу поделиться фото.', NOW() - INTERVAL '14 days'),
+(101, 51, 1, NULL, NULL, 'С Жевело-Н разброс 9 см, так что остаюсь на КВ-209.', NOW() - INTERVAL '21 hours'),
+(104, 52, 1, NULL, NULL, 'Да, гильзы из одной коробки. Буду проверять на следующих.', NOW() - INTERVAL '7 hours'),
+(106, 53, 5, NULL, NULL, 'Да, состав и навеска совпадают полностью.', NOW() - INTERVAL '18 hours'),
+(107, 54, 10, NULL, NULL, 'Спасибо, попробую заказать.', NOW() - INTERVAL '20 hours'),
+(109, 55, 51, NULL, NULL, 'Сокол 2.2, всё как в сборке. На 35 метрах стабильно.', NOW() - INTERVAL '40 hours'),
+(115, 60, 55, NULL, NULL, 'Хронографа пока нет, начну с минимальной навески.', NOW() - INTERVAL '5 days'),
+(119, 65, 60, NULL, NULL, 'Было бы интересно! Особенно 6 мм и 10 мм.', NOW() - INTERVAL '13 days');
